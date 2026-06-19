@@ -1,0 +1,32 @@
+<div class="min-h-screen bg-slate-50 text-slate-900">
+  <div class="mx-auto max-w-md px-6 py-16">
+    <p class="text-sm font-medium uppercase tracking-wide text-sky-600">Aurelia 2 by Example</p>
+    <h1 class="mt-1 text-2xl font-bold">A Flexible Input</h1>
+    <p class="mt-2 text-slate-600">One <code class="text-sm">text-field</code> component, used three ways.</p>
+
+    <form submit.trigger:prevent="save()" class="mt-8 flex flex-col gap-5">
+      <text-field
+        label="Your name"
+        value.bind="name"
+        hint="We'll use it to say hello."></text-field>
+
+      <text-field
+        label="Email"
+        type="email"
+        value.bind="email"
+        error.bind="emailError"
+        required></text-field>
+
+      <text-field label="Amount" type="number" value.bind="amount">
+        <span au-slot="trailing" class="text-sm text-slate-500">USD</span>
+      </text-field>
+
+      <button class="rounded-md bg-sky-600 px-4 py-2 font-medium text-white hover:bg-sky-700">
+        Save
+      </button>
+    </form>
+
+    <p class="mt-6 text-slate-700">Hello, ${name || 'stranger'}!</p>
+    <p if.bind="saved" class="mt-2 text-sm text-emerald-600">Saved. (Not really — it's a demo.)</p>
+  </div>
+</div>
